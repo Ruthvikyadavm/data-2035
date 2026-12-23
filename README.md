@@ -1,28 +1,14 @@
-# Data 2035 | Intelligent Operations Center
+# Data 2035 · Who approves the next order?
 
-> Faster insights. Less manual work. Human control.
+An e-commerce simulation about where automation should stop and a person should decide. Built with HTML, CSS and JavaScript using synthetic data and rule-based recommendations.
 
-## Live Interactive Demo
+**[Launch the interactive demo](https://ruthvikyadavm.github.io/data-2035/)** · [Read the source](index.html) · [Explore my taxi data pipeline](https://github.com/Ruthvikyadavm/gcp-data-pipeline-project)
 
-https://ruthvikyadavm.github.io/data-2035/
+## Try a demand surge
 
-## Project Overview
-
-Data 2035 is an interactive proof of concept exploring
-the future of intelligent and ethical data warehousing
-and mining.
-
-The project demonstrates how future data platforms
-could combine real-time analytics, intelligent
-automation, human oversight, and responsible AI
-within an e-commerce environment.
-
-## Project Objectives
-
-- Enable immediate business insights.
-- Reduce repetitive manual workloads.
-- Maintain human control over critical decisions.
-- Promote privacy, fairness, and accountability.
+1. Generate orders and watch what happens to inventory as demand rises.
+2. Review a suggested purchase. Decide whether to approve it and check the audit trail.
+3. Simulate a pipeline failure. Consider which decisions you would delay until the data is current again.
 
 ## Key Features
 
@@ -36,58 +22,29 @@ within an e-commerce environment.
 | Ethical Personalization | Consent-aware product recommendations |
 | Audit Trail | Session-based activity and decision logging |
 
-## Conceptual Architecture
+## Proposed architecture
 
-Data Sources
-    |
-Streaming Ingestion
-    |
-Data Quality and Privacy Controls
-    |
-Lakehouse Storage
-    |
-Data Mining and Predictive Insights
-    |
-Ethical Risk Assessment
-    |
-Automated Actions / Human Approval
-    |
-Transparency and Auditability
+```mermaid
+flowchart TD
+ A[Order events] --> B[Quality and privacy checks] --> C[Lakehouse]
+ C --> D[Analysis and risk review] --> E{Human approval needed?}
+ E -->|Yes| F[Operator review]
+ E -->|No| G[Automated action]
+ F --> H[Audit log]
+ G --> H
+```
 
-## Technologies
-
-Implemented prototype:
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
-
-Conceptual technologies:
-- Cloud Data Warehousing
-- Lakehouse Architecture
-- Stream Processing
-- Artificial Intelligence
-- Data Governance
-
-## How to Explore
-
-1. Open the live interactive demo.
-2. Generate orders and simulate demand surges.
-3. Simulate a pipeline failure and recovery.
-4. Review inventory purchase recommendations.
-5. Explore privacy and consent controls.
-6. Compare algorithmic selection rates.
-7. Review the activity audit trail.
+The browser demo simulates this design. The storage and AI components are conceptual.
 
 ## Academic Achievement
 
-University: Judson University
-Program: Doctoral coursework in Computer Science
-Course: DCS725 - Data Warehouse Mining
-Instructor: Dr. Quiana Bradshaw
-Semester: Fall 2026
-Assignment: Data Futures Showcase
-Grade: 100% (50/50)
+- **University** — Judson University
+- **Program** — Doctoral coursework in Computer Science
+- **Course** — DCS725 - Data Warehouse Mining
+- **Instructor** — Dr. Quiana Bradshaw
+- **Semester** — Fall 2026
+- **Assignment** — Data Futures Showcase
+- **Grade** — 100% (50/50)
 
 ## Limitations
 
@@ -116,3 +73,4 @@ Ruthvik Kumar Yadav Maram
 
 Interests: Data Engineering, Data Architecture,
 Real-Time Analytics, Data Governance and Responsible AI.
+
