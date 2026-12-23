@@ -4,11 +4,18 @@ An e-commerce simulation about where automation should stop and a person should 
 
 **[Launch the interactive demo](https://ruthvikyadavm.github.io/data-2035/)** · [Read the source](index.html) · [Explore my taxi data pipeline](https://github.com/Ruthvikyadavm/gcp-data-pipeline-project)
 
-## Try a demand surge
+## Try a one-minute outage drill
 
-1. Generate orders and watch what happens to inventory as demand rises.
-2. Review a suggested purchase. Decide whether to approve it and check the audit trail.
-3. Simulate a pipeline failure. Consider which decisions you would delay until the data is current again.
+Start with **Reset demonstration**. Watch how the dashboard can show 60 units even when customers have already ordered half of them.
+
+| Action | What to check |
+| --- | --- |
+| Click **Demand surge +30** twice | Inventory falls from 120 to 60. |
+| Click **Simulate failure**, then **Demand surge +30** once | The dashboard still shows 60 units. The pipeline shows 30 queued events. |
+| Click **Run recovery routine** | Inventory drops to 30. The system proposes 80 units for $3,200 and waits for approval. |
+| Click **Approve purchase** | Simulated inventory rises to 110. Look for the approval in the audit trail. |
+
+Try again and reject the purchase. The stock stays at 30 until you reopen and approve the request or reset the demo.
 
 ## Key Features
 
